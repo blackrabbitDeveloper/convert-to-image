@@ -14,9 +14,24 @@ function setUtilsTheme(theme) {
   }
 }
 
+const globalNav = document.createElement('nav');
+globalNav.className = 'utils-global-nav';
+globalNav.setAttribute('aria-label', 'BlackRabbit Utils');
+
+const homeLink = document.createElement('a');
+homeLink.className = 'utils-home-link';
+homeLink.href = 'https://blackrabbitdeveloper.github.io/';
+homeLink.textContent = '← Home';
+homeLink.setAttribute('aria-label', 'BlackRabbit Utils 홈으로 이동');
+
 const themeToggle = document.createElement('button');
 themeToggle.type = 'button';
 themeToggle.className = 'utils-theme-toggle';
-themeToggle.addEventListener('click', () => setUtilsTheme(themeRoot.dataset.theme === 'dark' ? 'light' : 'dark'));
-document.body.append(themeToggle);
+themeToggle.addEventListener('click', () => {
+  setUtilsTheme(themeRoot.dataset.theme === 'dark' ? 'light' : 'dark');
+});
+
+globalNav.append(homeLink, themeToggle);
+const themeHost = document.querySelector('.header-actions');
+(themeHost || document.body).prepend(globalNav);
 setUtilsTheme(initialTheme);
